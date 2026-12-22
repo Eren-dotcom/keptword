@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KeptWord — agents that remember every promise</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 12l2.4 2.4L15.5 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div>
+      <h1>KeptWord</h1>
+      <p class="tag">Every promise your agents make — remembered across agents, roles and days, until it's kept.</p>
+    </div>
+  </div>
+  <div class="badges">
+    <span id="mode-badge" class="badge">context: …</span>
+    <span id="demo-badge" class="badge badge-demo" hidden>demo data</span>
+    <span id="llm-badge" class="badge" hidden>LLM fallback on</span>
+  </div>
+</header>
+
+<section class="stats" aria-label="Ledger summary">
+  <div class="stat"><span class="stat-num" id="stat-open">–</span><span class="stat-label">open promises</span></div>
+  <div class="stat stat-risk"><span class="stat-num" id="stat-risk">–</span><span class="stat-label">at risk (48h)</span></div>
+  <div class="stat stat-done"><span class="stat-num" id="stat-done">–</span><span class="stat-label">fulfilled</span></div>
+  <div class="stat"><span class="stat-num" id="stat-amount">–</span><span class="stat-label">₹ promised (open)</span></div>
+</section>
+
+<main>
+  <h2 class="section-title">Commitment ledger</h2>
+  <div id="list" class="grid">Loading…</div>
+</main>
+
+<footer>
+  <p>Customers are masked and quotes/proofs stay private in this public view.
+  Fulfillment requires proof and a fulfiller different from the promise maker.</p>
+</footer>
+<script src="/app.js" defer></script>
+</body>
+</html>
