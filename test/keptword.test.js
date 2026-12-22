@@ -176,3 +176,27 @@ test('eval fixes: Hinglish promises, idioms, paraphrase markers, due forms', () 
   const eow = extractCommitment('We will replace it by end of week.', now);
   assert.equal(new Date(eow.dueAt).getUTCDay(), 5); // Friday
 });
+test('Long Long QA: fulfillment timestamp cannot precede the promise', async () => {
+  const kw = new KeptWord(new LocalDatapack());
+  const { commitment } = await kw.agentSays({ agent: 'aria', customer: 'raj',
+    now: new Date('2027-01-11T10:00:00Z'), text: 'I promise we will refund ₹100 by Friday.' });
+  await assert.rejects(() => kw.fulfill(commitment.id,
+    { agent: 'meera', proof: 'txn', now: new Date('2027-01-10T10:00:00Z') }), /precedes/);
+  const done = await kw.fulfill(commitment.id,
+    { agent: 'meera', proof: 'txn', now: new Date('2027-01-15T10:00:00Z') });
+  assert.equal(done.history[1].at, '2027-01-15T10:00:00.000Z');
+});
+test('Long Long QA: failed shared-memory write leaves no phantom commitment', async () => {
+  const ctx = new LocalDatapack(); const kw = new KeptWord(ctx);
+  const realAdd = ctx.memory_add.bind(ctx);
+  ctx.memory_add = () => { throw new Error('upstream down'); };
+  await assert.rejects(() => kw.agentSays({ agent: 'aria', customer: 'raj',
+    text: 'I promise we will refund ₹100 tomorrow.' }), /upstream down/);
+  assert.equal(kw.ledger.length, 0);
+  ctx.memory_add = realAdd;
+  const { commitment } = await kw.agentSays({ agent: 'aria', customer: 'raj',
+    text: 'I promise we will refund ₹100 tomorrow.' });
+  ctx.artifact_put = () => { throw new Error('receipt store down'); };
+  await assert.rejects(() => kw.fulfill(commitment.id, { agent: 'meera', proof: 'txn' }), /receipt/);
+  assert.equal(kw.ledger[0].status, 'open');
+});

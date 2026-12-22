@@ -105,7 +105,7 @@ test('M2: type validation, parseDue bound, proof required, fulfiller differs fro
   const id = ok.commitment.id;
   await assert.rejects(() => kw.fulfill(id, { agent: 'meera' }), /proof must be/);
   await assert.rejects(() => kw.fulfill(id, { agent: 'aria', proof: 'txn1' }), /must differ/);
-  assert.equal((await kw.fulfill(id, { agent: 'meera', proof: 'txn1' })).status, 'fulfilled');
+  assert.equal((await kw.fulfill(id, { agent: 'meera', proof: 'txn1', now: Date.UTC(2027, 0, 12) })).status, 'fulfilled');
   const now = new Date('2027-01-11T10:00:00Z');
   const c = extractCommitment('We will refund you within 999999 days, I promise.', now);
   assert.ok(new Date(c.dueAt) - now <= 365 * 86400000, 'due date clamped to a year');
