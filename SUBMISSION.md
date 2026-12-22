@@ -10,8 +10,10 @@ flagged when at risk of breaking, closed only with proof, and fully auditable.
 ## How we use Meko
 Conversations stored verbatim; commitments/fulfillments as shared memory;
 context_search for cross-agent handover recall; artifacts for receipts; decision
-traces for every extraction. One governed datapack = collective memory across roles.
+traces for every extraction in local mode (in Meko mode the memories + receipt
+artifact are the audit trail). One governed datapack = collective memory across roles.
 
 ## Measured (local fallback, same tool contract)
-21/21 tests pass; simulate run proves Mon→Thu→Fri cross-agent recall + fulfillment + audit.
-Live Meko metrics to be added after first keyed run (checklist item).
+31/31 tests pass; eval P1.000/R0.929/F1 0.963 (119 cases); simulate run proves
+Mon→Thu→Fri cross-agent recall + fulfillment + audit. Live Meko verified
+2026-12-22 (docs/LIVE-MEKO-PROOF.md): stored promise recalled, scores 0.33/0.27.

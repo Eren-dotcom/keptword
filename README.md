@@ -27,7 +27,7 @@ exactly why money moved.
 ## Proof (reproduce it yourself)
 | Claim | Number | Reproduce |
 |---|---|---|
-| Test suite | **29/29 pass** | `npm test` |
+| Test suite | **31/31 pass** | `npm test` |
 | Live Meko recall (2026-12-22, our datapack) | promise stored via `memory_add`, recalled by `memory_search` (**0.33**) + `context_search` (**0.27**) | [`docs/LIVE-MEKO-PROOF.md`](docs/LIVE-MEKO-PROOF.md) |
 | Extraction precision / recall / F1 | **1.000 / 0.929 / 0.963** on a 119-case labelled corpus | `npm run eval` |
 | Kind / amount / due-date accuracy (of detected) | **100% / 98.7% / 100%** | `npm run eval` |
