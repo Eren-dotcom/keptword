@@ -1,0 +1,15 @@
+{
+  "name": "keptword",
+  "version": "1.0.0",
+  "description": "KeptWord \u2014 commitment ledger across AI agents, powered by Meko context (ContextCon: Remember Everything)",
+  "license": "MIT",
+  "scripts": {
+    "start": "node src/server.js",
+    "simulate": "node src/simulate.js",
+    "test": "node --test",
+    "eval": "node eval/run.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
