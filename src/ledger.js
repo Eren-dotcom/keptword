@@ -142,7 +142,9 @@ class KeptWord {
     if (!e) throw fail(404, 'unknown commitment');
     if (e.status !== 'open') throw fail(409, `commitment is ${e.status}`);
     if (agent.toLowerCase() === e.madeBy.toLowerCase()) throw fail(403, 'fulfiller must differ from the agent who made the promise');
-    const at = reqNow(input.now).toISOString();
+    const atDate = reqNow(input.now);
+    if (atDate < new Date(e.createdAt)) throw fail(400, 'fulfillment time precedes the promise');
+    const at = atDate.toISOString();
     const done = { ...e, status: 'fulfilled', fulfilledBy: agent, proof,
       history: [...e.history, { at, event: `fulfilled by ${agent}: ${proof}` }] };
     // External writes first: a Meko failure must not leave a half-fulfilled entry.

@@ -46,11 +46,12 @@ class LocalDatapack {
   artifact_put(fields) { return this.add(this.artifacts, 'art', fields); }
   trace(fields) { return this.add(this.traces, 'trace', fields); }
   context_search({ query, limit = 5 }) {
+    const words = query.toLowerCase().split(/\W+/).filter(w => w.length > 2);
     return {
       mode: this.mode,
       memory: this.memory_search({ query, limit }),
-      conversation: this.conversations.filter(c => c.text.toLowerCase().includes(query.toLowerCase().split(' ')[0])).slice(-limit),
-      knowledge_base: this.artifacts.filter(a => JSON.stringify(a.content).toLowerCase().includes(query.toLowerCase().split(' ')[0])).slice(-limit),
+      conversation: this.conversations.filter(c => words.some(w => c.text.toLowerCase().includes(w))).slice(-limit),
+      knowledge_base: this.artifacts.filter(a => words.some(w => JSON.stringify(a.content).toLowerCase().includes(w))).slice(-limit),
     };
   }
 }
